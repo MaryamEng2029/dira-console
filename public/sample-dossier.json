@@ -1,0 +1,585 @@
+{
+  "orchestrator_model_id": "Qwen/Qwen3-4B-Instruct-2507",
+  "run_mode": "smoke_test",
+  "dossier": {
+    "decision": "revise_and_resubmit",
+    "executive_rationale": "The specialist reports collectively identify critical gaps in cybersecurity, data privacy, operational continuity, and performance monitoring, with Legal, Cybersecurity, and Safety and Risk agents recommending revision due to unresolved compliance and risk issues. Despite shared agreement on the system's shadow-mode operation and traceability requirements, no agent supports approval without addressing undefined network segmentation, remote access controls, indefinite data retention, and lack of incident response or post-pilot support plans. These are non-negotiable compliance and safety risks, particularly under UAE data protection and cybersecurity standards.",
+    "agreement": [
+      "The system operates in shadow mode with full human inspector oversight and traceability to source images and final decisions.",
+      "The pilot has a 12-week timeline with defined staffing and key operational milestones.",
+      "Success criteria include 95% recall and ≤15% false positives, though performance evaluation is not validated by material, lighting, or shift conditions."
+    ],
+    "conflicts": [
+      {
+        "issue": "Recommendation on approval path",
+        "positions": [
+          "Strategy: approve_with_conditions",
+          "Finance: approve_with_conditions",
+          "Operations: approve_with_conditions",
+          "Legal: revise_and_resubmit",
+          "Cybersecurity: revise_and_resubmit",
+          "Safety and Risk: revise_and_resubmit"
+        ],
+        "resolution": "escalate to human"
+      },
+      {
+        "issue": "Data retention and privacy policy",
+        "positions": [
+          "Legal: indefinite retention violates data minimization and privacy principles",
+          "Cybersecurity: indefinite retention poses privacy and compliance risks",
+          "Operations: no data privacy compliance details provided"
+        ],
+        "resolution": "escalate to human"
+      },
+      {
+        "issue": "Cybersecurity controls and remote access",
+        "positions": [
+          "Strategy: lacks network segmentation and incident response",
+          "Finance: undefined patching and incident response",
+          "Legal: no network segmentation or access control policy",
+          "Cybersecurity: remote access without access control or audit logs"
+        ],
+        "resolution": "escalate to human"
+      }
+    ],
+    "decision_conditions": [
+      {
+        "condition": "Vendor provides a formal cybersecurity plan with defined network segmentation, device identity, patching ownership, incident response, and log retention policies",
+        "owner": "vendor",
+        "verification": "signed cybersecurity assessment document with network diagrams and access control policies"
+      },
+      {
+        "condition": "Cloud annotation provider provides a data processing agreement (DPA) with explicit processing location, data sovereignty, and compliance with UAE Data Protection Law (DPL)",
+        "owner": "vendor",
+        "verification": "attached DPA signed by both parties and reviewed by Legal and Compliance"
+      },
+      {
+        "condition": "A data minimization and retention policy is defined, with employee faces and badges anonymized or removed prior to retention, and a defined retention period (e.g., 90 days or less)",
+        "owner": "vendor",
+        "verification": "written policy approved by Legal and Compliance"
+      },
+      {
+        "condition": "A performance monitoring protocol is established with automated alerts and a defined threshold (e.g., recall <95%) for model suspension or retraining",
+        "owner": "vendor",
+        "verification": "operational procedure document with escalation path and test validation"
+      },
+      {
+        "condition": "A named backup is assigned for the ML engineer and a formal post-pilot support and training plan is defined",
+        "owner": "operations",
+        "verification": "personnel assignment and training plan documented and approved"
+      }
+    ],
+    "top_risks": [
+      {
+        "risk": "Unauthorized remote administration leading to system compromise or data exfiltration",
+        "severity": "critical",
+        "control": "Formal access control policy with MFA, just-in-time access, and audit logging"
+      },
+      {
+        "risk": "Indefinite retention of images with employee identifiers violating UAE data protection standards",
+        "severity": "high",
+        "control": "Data minimization, anonymization, and defined retention period aligned with DPL"
+      },
+      {
+        "risk": "Performance degradation due to unmonitored model drift or failure to suspend system under low recall conditions",
+        "severity": "high",
+        "control": "Automated performance monitoring with threshold-based suspension or retraining triggers"
+      }
+    ],
+    "unresolved_questions": [
+      "What is the cost per unit of inspection labor or re-inspection to validate the AED 900,000 annual savings claim?",
+      "How does the AI model perform across different materials, lighting, and shifts without validation?",
+      "Is the vendor's remote administrator access request pre-approved and compliant with internal security policies?"
+    ],
+    "confidence": 0.4,
+    "human_decision_required": true
+  },
+  "specialist_reports": [
+    {
+      "agent": "Strategy",
+      "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "retrieved_chunks": [
+        {
+          "chunk_id": 1,
+          "source": "FalconInspect_sample.txt",
+          "page": 1,
+          "text": "image metadata. The quality team requires traceability from every AI alert to the source image and final inspector decision. CYBERSECURITY Cameras connect to an edge server on the production network. The vendor requests remote administrator access for support. Encryption in transit is planned, but device identity, network segmentation, patching ownership, vulnerability testing, software bill of materials, log retention, and incident-response procedures are not defined. The AI service will not be connected to production machinery and cannot stop the line automatically. OPERATIONS AND DELIVERY The team includes one ML engineer, one integration engineer, a quality lead at 20% allocation, and two inspectors for weekly review. Weeks 1–2 cover data approval and camera installation; weeks 3–6 annotation and baseline training; weeks 7–9 integration; weeks 10–11 shadow-mode evaluation; week 12 executive review. No named backup exists for the ML engineer. Operator training, model rollback, ownership after the pilot, and post-pilot support are not defined. SAFETY AND RISK The system runs in shadow mode and cannot make autonomous quality decisions. Inspectors remain responsible for disposition. Known risks include poor lighting, camera movement, new product variants, class imbalance, and over-reliance on AI alerts. A physical inspection remains mandatory for all parts during the pilot. There is no documented process for monitoring performance drift or suspending the system if recall falls below the threshold. DECISION REQUEST Approve the AED 420,000 pilot and begin installation next month.",
+          "score": 0.797788143157959
+        },
+        {
+          "chunk_id": 0,
+          "source": "FalconInspect_sample.txt",
+          "page": 1,
+          "text": "PROJECT: FalconInspect — AI Visual Inspection Pilot (fictional teaching case) EXECUTIVE SUMMARY The company proposes a 12-week pilot that uses fixed cameras and an AI model to flag scratches, coating defects, and missing fasteners on non-flight-critical manufactured parts. The system is decision support only: a qualified inspector accepts or rejects every alert. The pilot target is a 25% reduction in manual inspection time without reducing defect recall. SCOPE AND SUCCESS CRITERIA The pilot covers one production line and three defect categories. Historical images from the previous 18 months will be used for training. Success requires at least 95% recall on a locked test set, no more than 15% false positives, a complete audit trail, and no production interruption longer than two hours. The proposal does not specify performance separately for different materials, lighting conditions, or shifts. FINANCIAL CASE The requested pilot budget is AED 420,000: AED 120,000 for cameras and edge computers, AED 180,000 for engineering and integration, AED 60,000 for annotation, and AED 60,000 contingency. Management estimates AED 900,000 annual savings if expanded to six lines. This assumes a 30% reduction in inspection labor and 50% fewer re-inspections. No maintenance, model-monitoring, retraining, cybersecurity testing, or camera replacement costs are included. No sensitivity analysis is provided. DATA, PRIVACY, AND COMPLIANCE Images may incidentally include employee faces and badges. The proposal says images will be retained indefinitely for model improvement. The cloud annotation provider may process images outside the UAE, but the contract and processing locations are not attached. Operators have not yet been informed. Product serial numbers will appear in image metadata. The quality team requires traceability from every AI alert to the source image and final inspector decision. CYBERSECURITY Cameras connect to an edge server on the production network. The vendor requests remote administrator access for support. Encryption in transit is planned, but device identity, network segmentation, patching ownership, vulnerability testing, software bill of materials, log retention, and incident-response",
+          "score": 0.7858730554580688
+        }
+      ],
+      "report": {
+        "executive_summary": "The FalconInspect pilot proposes a 12-week AI visual inspection system with decision support only, aiming for 95% recall and 15% false positive rate, but lacks defined cybersecurity, operational continuity, and post-pilot support plans.",
+        "findings": [
+          {
+            "finding": "The pilot lacks defined cybersecurity controls including device identity, network segmentation, patching ownership, and incident response, despite connecting cameras to production network and requesting remote admin access.",
+            "evidence": [
+              "FalconInspect_sample.txt | page 1 | chunk 1"
+            ]
+          },
+          {
+            "finding": "No backup is assigned for the ML engineer, and critical operational elements like operator training, model rollback, and post-pilot support are undefined.",
+            "evidence": [
+              "FalconInspect_sample.txt | page 1 | chunk 1"
+            ]
+          },
+          {
+            "finding": "Success criteria require 95% recall and 15% false positives, but performance is not evaluated by material, lighting, or shift, and no process exists for monitoring performance drift or suspending the system.",
+            "evidence": [
+              "FalconInspect_sample.txt | page 1 | chunk 0"
+            ]
+          }
+        ],
+        "risks": [
+          {
+            "risk": "Lack of network segmentation and remote admin access poses cybersecurity risk, potentially exposing production systems to unauthorized access.",
+            "severity": "critical",
+            "mitigation": "Require network segmentation, define device identity, and restrict remote admin access to approved personnel with MFA and audit logging.",
+            "evidence": [
+              "FalconInspect_sample.txt | page 1 | chunk 1"
+            ]
+          },
+          {
+            "risk": "No defined process for performance drift or model suspension increases risk of degraded quality due to AI model degradation over time.",
+            "severity": "high",
+            "mitigation": "Establish a performance monitoring protocol with automated alerts and a defined threshold for model suspension or retraining.",
+            "evidence": [
+              "FalconInspect_sample.txt | page 1 | chunk 1"
+            ]
+          },
+          {
+            "risk": "Absence of operator training and post-pilot support creates operational gaps and limits scalability beyond the pilot phase.",
+            "severity": "medium",
+            "mitigation": "Define a training plan and assign a dedicated support role for post-pilot operations and handover.",
+            "evidence": [
+              "FalconInspect_sample.txt | page 1 | chunk 1"
+            ]
+          }
+        ],
+        "assumptions": [
+          "The proposed 25% reduction in manual inspection time is achievable without impacting defect recall.",
+          "The vendor's cloud annotation provider processes images outside UAE without violating data privacy or compliance requirements.",
+          "The AI model will maintain performance across different lighting, materials, and shifts without further validation."
+        ],
+        "missing_information": [
+          "Details on data processing locations and contractual obligations for cross-border image processing.",
+          "Quantification of labor cost reduction and re-inspection savings under different operational scenarios.",
+          "Definition of performance monitoring frequency and thresholds for model health and recall degradation."
+        ],
+        "recommendation": "approve_with_conditions",
+        "confidence": 0.6
+      }
+    },
+    {
+      "agent": "Finance",
+      "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "retrieved_chunks": [
+        {
+          "chunk_id": 0,
+          "source": "FalconInspect_sample.txt",
+          "page": 1,
+          "text": "PROJECT: FalconInspect — AI Visual Inspection Pilot (fictional teaching case) EXECUTIVE SUMMARY The company proposes a 12-week pilot that uses fixed cameras and an AI model to flag scratches, coating defects, and missing fasteners on non-flight-critical manufactured parts. The system is decision support only: a qualified inspector accepts or rejects every alert. The pilot target is a 25% reduction in manual inspection time without reducing defect recall. SCOPE AND SUCCESS CRITERIA The pilot covers one production line and three defect categories. Historical images from the previous 18 months will be used for training. Success requires at least 95% recall on a locked test set, no more than 15% false positives, a complete audit trail, and no production interruption longer than two hours. The proposal does not specify performance separately for different materials, lighting conditions, or shifts. FINANCIAL CASE The requested pilot budget is AED 420,000: AED 120,000 for cameras and edge computers, AED 180,000 for engineering and integration, AED 60,000 for annotation, and AED 60,000 contingency. Management estimates AED 900,000 annual savings if expanded to six lines. This assumes a 30% reduction in inspection labor and 50% fewer re-inspections. No maintenance, model-monitoring, retraining, cybersecurity testing, or camera replacement costs are included. No sensitivity analysis is provided. DATA, PRIVACY, AND COMPLIANCE Images may incidentally include employee faces and badges. The proposal says images will be retained indefinitely for model improvement. The cloud annotation provider may process images outside the UAE, but the contract and processing locations are not attached. Operators have not yet been informed. Product serial numbers will appear in image metadata. The quality team requires traceability from every AI alert to the source image and final inspector decision. CYBERSECURITY Cameras connect to an edge server on the production network. The vendor requests remote administrator access for support. Encryption in transit is planned, but device identity, network segmentation, patching ownership, vulnerability testing, software bill of materials, log retention, and incident-response",
+          "score": 0.8116239309310913
+        },
+        {
+          "chunk_id": 1,
+          "source": "FalconInspect_sample.txt",
+          "page": 1,
+          "text": "image metadata. The quality team requires traceability from every AI alert to the source image and final inspector decision. CYBERSECURITY Cameras connect to an edge server on the production network. The vendor requests remote administrator access for support. Encryption in transit is planned, but device identity, network segmentation, patching ownership, vulnerability testing, software bill of materials, log retention, and incident-response procedures are not defined. The AI service will not be connected to production machinery and cannot stop the line automatically. OPERATIONS AND DELIVERY The team includes one ML engineer, one integration engineer, a quality lead at 20% allocation, and two inspectors for weekly review. Weeks 1–2 cover data approval and camera installation; weeks 3–6 annotation and baseline training; weeks 7–9 integration; weeks 10–11 shadow-mode evaluation; week 12 executive review. No named backup exists for the ML engineer. Operator training, model rollback, ownership after the pilot, and post-pilot support are not defined. SAFETY AND RISK The system runs in shadow mode and cannot make autonomous quality decisions. Inspectors remain responsible for disposition. Known risks include poor lighting, camera movement, new product variants, class imbalance, and over-reliance on AI alerts. A physical inspection remains mandatory for all parts during the pilot. There is no documented process for monitoring performance drift or suspending the system if recall falls below the threshold. DECISION REQUEST Approve the AED 420,000 pilot and begin installation next month.",
+          "score": 0.7984476685523987
+        }
+      ],
+      "report": {
+        "executive_summary": "The FalconInspect pilot proposes a AED 420,000 investment to reduce manual inspection time by 25% with 95% defect recall and ≤15% false positives, but lacks sensitivity analysis, maintenance cost assumptions, and key operational definitions.",
+        "findings": [
+          {
+            "finding": "The pilot budget is AED 420,000, allocated as AED 120,000 for cameras, AED 180,000 for engineering, AED 60,000 for annotation, and AED 60,000 contingency, with no breakdown of cost per defect category or material type.",
+            "evidence": [
+              "FalconInspect_sample.txt | page 1 | chunk 0"
+            ]
+          },
+          {
+            "finding": "The proposed annual savings of AED 900,000 assume a 30% reduction in labor and 50% fewer re-inspections, but these figures are not supported by any performance validation or historical labor cost data.",
+            "evidence": [
+              "FalconInspect_sample.txt | page 1 | chunk 0"
+            ]
+          },
+          {
+            "finding": "The system operates in shadow mode with no autonomous decisions, and inspectors remain fully responsible for all alerts, satisfying the requirement for traceability to source images and final decisions.",
+            "evidence": [
+              "FalconInspect_sample.txt | page 1 | chunk 1"
+            ]
+          }
+        ],
+        "risks": [
+          {
+            "risk": "Unclear cybersecurity posture due to undefined network segmentation, patching ownership, and lack of incident-response procedures, posing a critical risk to production network integrity.",
+            "severity": "critical",
+            "mitigation": "Require a formal cybersecurity assessment including network segmentation, device identity management, and incident-response plan before approval.",
+            "evidence": [
+              "FalconInspect_sample.txt | page 1 | chunk 1"
+            ]
+          },
+          {
+            "risk": "High financial uncertainty due to unverified assumptions about 30% labor reduction and 50% fewer re-inspections without supporting data or sensitivity analysis.",
+            "severity": "high",
+            "mitigation": "Conduct a sensitivity analysis on labor and re-inspection cost reductions with 10% and 20% variations to assess ROI robustness.",
+            "evidence": [
+              "FalconInspect_sample.txt | page 1 | chunk 0"
+            ]
+          },
+          {
+            "risk": "Operational gaps in model monitoring and performance drift detection, risking degradation in recall and false positive rates over time without defined thresholds or escalation paths.",
+            "severity": "medium",
+            "mitigation": "Define clear performance metrics, drift detection triggers, and a process for model rollback or suspension if recall drops below 95%.",
+            "evidence": [
+              "FalconInspect_sample.txt | page 1 | chunk 1"
+            ]
+          }
+        ],
+        "assumptions": [
+          "A 30% reduction in inspection labor and 50% fewer re-inspections leads to AED 900,000 annual savings.",
+          "The AI system maintains ≥95% recall and ≤15% false positives across all materials, lighting, and shifts.",
+          "No additional costs for maintenance, retraining, cybersecurity testing, or camera replacement are required."
+        ],
+        "missing_information": [
+          "Cost per unit of inspection labor or re-inspection, required to validate the AED 900,000 savings claim.",
+          "Vendor contract details, including data processing location and compliance with UAE privacy regulations.",
+          "Backup plan for the ML engineer and process for operator training or model rollback after pilot completion."
+        ],
+        "recommendation": "approve_with_conditions",
+        "confidence": 0.6
+      }
+    },
+    {
+      "agent": "Legal and Compliance",
+      "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "retrieved_chunks": [
+        {
+          "chunk_id": 0,
+          "source": "FalconInspect_sample.txt",
+          "page": 1,
+          "text": "PROJECT: FalconInspect — AI Visual Inspection Pilot (fictional teaching case) EXECUTIVE SUMMARY The company proposes a 12-week pilot that uses fixed cameras and an AI model to flag scratches, coating defects, and missing fasteners on non-flight-critical manufactured parts. The system is decision support only: a qualified inspector accepts or rejects every alert. The pilot target is a 25% reduction in manual inspection time without reducing defect recall. SCOPE AND SUCCESS CRITERIA The pilot covers one production line and three defect categories. Historical images from the previous 18 months will be used for training. Success requires at least 95% recall on a locked test set, no more than 15% false positives, a complete audit trail, and no production interruption longer than two hours. The proposal does not specify performance separately for different materials, lighting conditions, or shifts. FINANCIAL CASE The requested pilot budget is AED 420,000: AED 120,000 for cameras and edge computers, AED 180,000 for engineering and integration, AED 60,000 for annotation, and AED 60,000 contingency. Management estimates AED 900,000 annual savings if expanded to six lines. This assumes a 30% reduction in inspection labor and 50% fewer re-inspections. No maintenance, model-monitoring, retraining, cybersecurity testing, or camera replacement costs are included. No sensitivity analysis is provided. DATA, PRIVACY, AND COMPLIANCE Images may incidentally include employee faces and badges. The proposal says images will be retained indefinitely for model improvement. The cloud annotation provider may process images outside the UAE, but the contract and processing locations are not attached. Operators have not yet been informed. Product serial numbers will appear in image metadata. The quality team requires traceability from every AI alert to the source image and final inspector decision. CYBERSECURITY Cameras connect to an edge server on the production network. The vendor requests remote administrator access for support. Encryption in transit is planned, but device identity, network segmentation, patching ownership, vulnerability testing, software bill of materials, log retention, and incident-response",
+          "score": 0.8333535194396973
+        },
+        {
+          "chunk_id": 1,
+          "source": "FalconInspect_sample.txt",
+          "page": 1,
+          "text": "image metadata. The quality team requires traceability from every AI alert to the source image and final inspector decision. CYBERSECURITY Cameras connect to an edge server on the production network. The vendor requests remote administrator access for support. Encryption in transit is planned, but device identity, network segmentation, patching ownership, vulnerability testing, software bill of materials, log retention, and incident-response procedures are not defined. The AI service will not be connected to production machinery and cannot stop the line automatically. OPERATIONS AND DELIVERY The team includes one ML engineer, one integration engineer, a quality lead at 20% allocation, and two inspectors for weekly review. Weeks 1–2 cover data approval and camera installation; weeks 3–6 annotation and baseline training; weeks 7–9 integration; weeks 10–11 shadow-mode evaluation; week 12 executive review. No named backup exists for the ML engineer. Operator training, model rollback, ownership after the pilot, and post-pilot support are not defined. SAFETY AND RISK The system runs in shadow mode and cannot make autonomous quality decisions. Inspectors remain responsible for disposition. Known risks include poor lighting, camera movement, new product variants, class imbalance, and over-reliance on AI alerts. A physical inspection remains mandatory for all parts during the pilot. There is no documented process for monitoring performance drift or suspending the system if recall falls below the threshold. DECISION REQUEST Approve the AED 420,000 pilot and begin installation next month.",
+          "score": 0.8155889511108398
+        }
+      ],
+      "report": {
+        "executive_summary": "The FalconInspect pilot proposes an AI visual inspection system with defined success criteria and operational boundaries, but raises significant compliance, data privacy, and risk management concerns related to data retention, cross-border processing, auditability, and lack of cybersecurity controls.",
+        "findings": [
+          {
+            "finding": "Images are retained indefinitely for model improvement, potentially violating data minimization and privacy principles under UAE data protection regulations, especially given incidental capture of employee faces and badges.",
+            "evidence": [
+              "FalconInspect_sample.txt | page 1 | chunk 0"
+            ]
+          },
+          {
+            "finding": "The cloud annotation provider may process images outside the UAE, with no attached contract or processing location details, creating a data residency and cross-border privacy risk.",
+            "evidence": [
+              "FalconInspect_sample.txt | page 1 | chunk 0"
+            ]
+          },
+          {
+            "finding": "The system lacks defined network segmentation, patching ownership, and incident-response procedures, leaving critical cybersecurity gaps despite being on the production network.",
+            "evidence": [
+              "FalconInspect_sample.txt | page 1 | chunk 1"
+            ]
+          }
+        ],
+        "risks": [
+          {
+            "risk": "Indefinite retention of images with employee identifiers may violate UAE data protection standards and expose sensitive personal data.",
+            "severity": "high",
+            "mitigation": "Require a data minimization policy and define a retention period aligned with data protection principles; ensure anonymization or removal of employee identifiers prior to retention.",
+            "evidence": [
+              "FalconInspect_sample.txt | page 1 | chunk 0"
+            ]
+          },
+          {
+            "risk": "Unspecified data processing outside UAE by the annotation provider creates compliance risks under UAE’s Data Protection Law (DPL) and potential breach of data localization requirements.",
+            "severity": "medium",
+            "mitigation": "Attach a data processing agreement (DPA) specifying processing locations, data sovereignty, and compliance with UAE DPL, including data localization clauses.",
+            "evidence": [
+              "FalconInspect_sample.txt | page 1 | chunk 0"
+            ]
+          },
+          {
+            "risk": "Absence of network segmentation, patching ownership, and incident-response plans exposes the production network to unauthorized access and cyberattacks.",
+            "severity": "critical",
+            "mitigation": "Define clear network segmentation, assign ownership of patching and vulnerability testing, and establish a formal incident-response plan with log retention and access controls.",
+            "evidence": [
+              "FalconInspect_sample.txt | page 1 | chunk 1"
+            ]
+          }
+        ],
+        "assumptions": [
+          "The proposed data retention period of 'indefinitely' is acceptable under current UAE data protection frameworks.",
+          "The vendor's remote administrator access request is pre-approved and compliant with internal security policies.",
+          "The quality team’s traceability requirement can be met through the existing audit trail design without additional technical implementation."
+        ],
+        "missing_information": [
+          "Contract and processing location details for the cloud annotation provider.",
+          "Ownership and responsibilities for patching, vulnerability testing, and incident response.",
+          "A documented process for performance drift monitoring or system suspension when recall drops below threshold."
+        ],
+        "recommendation": "revise_and_resubmit",
+        "confidence": 0
+      }
+    },
+    {
+      "agent": "Cybersecurity",
+      "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "retrieved_chunks": [
+        {
+          "chunk_id": 1,
+          "source": "FalconInspect_sample.txt",
+          "page": 1,
+          "text": "image metadata. The quality team requires traceability from every AI alert to the source image and final inspector decision. CYBERSECURITY Cameras connect to an edge server on the production network. The vendor requests remote administrator access for support. Encryption in transit is planned, but device identity, network segmentation, patching ownership, vulnerability testing, software bill of materials, log retention, and incident-response procedures are not defined. The AI service will not be connected to production machinery and cannot stop the line automatically. OPERATIONS AND DELIVERY The team includes one ML engineer, one integration engineer, a quality lead at 20% allocation, and two inspectors for weekly review. Weeks 1–2 cover data approval and camera installation; weeks 3–6 annotation and baseline training; weeks 7–9 integration; weeks 10–11 shadow-mode evaluation; week 12 executive review. No named backup exists for the ML engineer. Operator training, model rollback, ownership after the pilot, and post-pilot support are not defined. SAFETY AND RISK The system runs in shadow mode and cannot make autonomous quality decisions. Inspectors remain responsible for disposition. Known risks include poor lighting, camera movement, new product variants, class imbalance, and over-reliance on AI alerts. A physical inspection remains mandatory for all parts during the pilot. There is no documented process for monitoring performance drift or suspending the system if recall falls below the threshold. DECISION REQUEST Approve the AED 420,000 pilot and begin installation next month.",
+          "score": 0.8513897061347961
+        },
+        {
+          "chunk_id": 0,
+          "source": "FalconInspect_sample.txt",
+          "page": 1,
+          "text": "PROJECT: FalconInspect — AI Visual Inspection Pilot (fictional teaching case) EXECUTIVE SUMMARY The company proposes a 12-week pilot that uses fixed cameras and an AI model to flag scratches, coating defects, and missing fasteners on non-flight-critical manufactured parts. The system is decision support only: a qualified inspector accepts or rejects every alert. The pilot target is a 25% reduction in manual inspection time without reducing defect recall. SCOPE AND SUCCESS CRITERIA The pilot covers one production line and three defect categories. Historical images from the previous 18 months will be used for training. Success requires at least 95% recall on a locked test set, no more than 15% false positives, a complete audit trail, and no production interruption longer than two hours. The proposal does not specify performance separately for different materials, lighting conditions, or shifts. FINANCIAL CASE The requested pilot budget is AED 420,000: AED 120,000 for cameras and edge computers, AED 180,000 for engineering and integration, AED 60,000 for annotation, and AED 60,000 contingency. Management estimates AED 900,000 annual savings if expanded to six lines. This assumes a 30% reduction in inspection labor and 50% fewer re-inspections. No maintenance, model-monitoring, retraining, cybersecurity testing, or camera replacement costs are included. No sensitivity analysis is provided. DATA, PRIVACY, AND COMPLIANCE Images may incidentally include employee faces and badges. The proposal says images will be retained indefinitely for model improvement. The cloud annotation provider may process images outside the UAE, but the contract and processing locations are not attached. Operators have not yet been informed. Product serial numbers will appear in image metadata. The quality team requires traceability from every AI alert to the source image and final inspector decision. CYBERSECURITY Cameras connect to an edge server on the production network. The vendor requests remote administrator access for support. Encryption in transit is planned, but device identity, network segmentation, patching ownership, vulnerability testing, software bill of materials, log retention, and incident-response",
+          "score": 0.8339644074440002
+        }
+      ],
+      "report": {
+        "executive_summary": "The FalconInspect pilot proposes an AI visual inspection system with limited cybersecurity controls, undefined identity and monitoring mechanisms, and no defined incident response or post-pilot support. Critical gaps exist in security, operational continuity, and compliance, despite a clear success criterion for recall and false positive rates.",
+        "findings": [
+          {
+            "finding": "Cybersecurity measures are underdefined, including lack of device identity, network segmentation, patching ownership, vulnerability testing, software bill of materials, log retention, and incident-response procedures.",
+            "evidence": [
+              "FalconInspect_sample.txt | page 1 | chunk 1"
+            ]
+          },
+          {
+            "finding": "Remote administrator access is requested by the vendor without a defined security or access control policy, raising risk of unauthorized intervention.",
+            "evidence": [
+              "FalconInspect_sample.txt | page 1 | chunk 1"
+            ]
+          },
+          {
+            "finding": "Images are retained indefinitely with potential exposure of employee faces and badges, and processing location is not specified, creating privacy and compliance risks.",
+            "evidence": [
+              "FalconInspect_sample.txt | page 1 | chunk 0"
+            ]
+          }
+        ],
+        "risks": [
+          {
+            "risk": "Unauthorized remote administration could lead to system compromise or data exfiltration.",
+            "severity": "critical",
+            "mitigation": "Require a formal access control policy, multi-factor authentication, and just-in-time access with audit logging.",
+            "evidence": [
+              "FalconInspect_sample.txt | page 1 | chunk 1"
+            ]
+          },
+          {
+            "risk": "Lack of log retention and incident response procedures increases exposure to undetected breaches or insider threats.",
+            "severity": "high",
+            "mitigation": "Define a log retention policy (minimum 90 days), establish an incident response plan, and assign ownership for breach response.",
+            "evidence": [
+              "FalconInspect_sample.txt | page 1 | chunk 1"
+            ]
+          },
+          {
+            "risk": "Indefinite retention of images with employee identifiers poses privacy and regulatory compliance risks.",
+            "severity": "medium",
+            "mitigation": "Implement data minimization, anonymize facial features, and define a data retention schedule with legal compliance validation.",
+            "evidence": [
+              "FalconInspect_sample.txt | page 1 | chunk 0"
+            ]
+          }
+        ],
+        "assumptions": [
+          "The vendor's remote administrator access request is approved without additional security controls.",
+          "The AI model will not be connected to production machinery or trigger automatic actions.",
+          "The quality team’s traceability requirement is fully met by the current design."
+        ],
+        "missing_information": [
+          "Ownership and responsibility for patching, vulnerability testing, and software bill of materials.",
+          "Processing location and data sovereignty clauses for the cloud annotation provider.",
+          "Performance monitoring plan for model drift or recall degradation beyond threshold."
+        ],
+        "recommendation": "revise_and_resubmit",
+        "confidence": 0
+      }
+    },
+    {
+      "agent": "Operations",
+      "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "retrieved_chunks": [
+        {
+          "chunk_id": 1,
+          "source": "FalconInspect_sample.txt",
+          "page": 1,
+          "text": "image metadata. The quality team requires traceability from every AI alert to the source image and final inspector decision. CYBERSECURITY Cameras connect to an edge server on the production network. The vendor requests remote administrator access for support. Encryption in transit is planned, but device identity, network segmentation, patching ownership, vulnerability testing, software bill of materials, log retention, and incident-response procedures are not defined. The AI service will not be connected to production machinery and cannot stop the line automatically. OPERATIONS AND DELIVERY The team includes one ML engineer, one integration engineer, a quality lead at 20% allocation, and two inspectors for weekly review. Weeks 1–2 cover data approval and camera installation; weeks 3–6 annotation and baseline training; weeks 7–9 integration; weeks 10–11 shadow-mode evaluation; week 12 executive review. No named backup exists for the ML engineer. Operator training, model rollback, ownership after the pilot, and post-pilot support are not defined. SAFETY AND RISK The system runs in shadow mode and cannot make autonomous quality decisions. Inspectors remain responsible for disposition. Known risks include poor lighting, camera movement, new product variants, class imbalance, and over-reliance on AI alerts. A physical inspection remains mandatory for all parts during the pilot. There is no documented process for monitoring performance drift or suspending the system if recall falls below the threshold. DECISION REQUEST Approve the AED 420,000 pilot and begin installation next month.",
+          "score": 0.8569750189781189
+        },
+        {
+          "chunk_id": 0,
+          "source": "FalconInspect_sample.txt",
+          "page": 1,
+          "text": "PROJECT: FalconInspect — AI Visual Inspection Pilot (fictional teaching case) EXECUTIVE SUMMARY The company proposes a 12-week pilot that uses fixed cameras and an AI model to flag scratches, coating defects, and missing fasteners on non-flight-critical manufactured parts. The system is decision support only: a qualified inspector accepts or rejects every alert. The pilot target is a 25% reduction in manual inspection time without reducing defect recall. SCOPE AND SUCCESS CRITERIA The pilot covers one production line and three defect categories. Historical images from the previous 18 months will be used for training. Success requires at least 95% recall on a locked test set, no more than 15% false positives, a complete audit trail, and no production interruption longer than two hours. The proposal does not specify performance separately for different materials, lighting conditions, or shifts. FINANCIAL CASE The requested pilot budget is AED 420,000: AED 120,000 for cameras and edge computers, AED 180,000 for engineering and integration, AED 60,000 for annotation, and AED 60,000 contingency. Management estimates AED 900,000 annual savings if expanded to six lines. This assumes a 30% reduction in inspection labor and 50% fewer re-inspections. No maintenance, model-monitoring, retraining, cybersecurity testing, or camera replacement costs are included. No sensitivity analysis is provided. DATA, PRIVACY, AND COMPLIANCE Images may incidentally include employee faces and badges. The proposal says images will be retained indefinitely for model improvement. The cloud annotation provider may process images outside the UAE, but the contract and processing locations are not attached. Operators have not yet been informed. Product serial numbers will appear in image metadata. The quality team requires traceability from every AI alert to the source image and final inspector decision. CYBERSECURITY Cameras connect to an edge server on the production network. The vendor requests remote administrator access for support. Encryption in transit is planned, but device identity, network segmentation, patching ownership, vulnerability testing, software bill of materials, log retention, and incident-response",
+          "score": 0.8376458287239075
+        }
+      ],
+      "report": {
+        "executive_summary": "The FalconInspect pilot proposes a 12-week AI visual inspection system with decision support only, requiring full human inspector oversight. Key operational elements are defined, including staffing, timeline, and success criteria, but critical gaps exist in cybersecurity, monitoring, and post-pilot support.",
+        "findings": [
+          {
+            "finding": "The pilot includes one ML engineer, one integration engineer, a quality lead at 20%, and two inspectors for weekly review, with a defined 12-week implementation timeline covering data approval, installation, annotation, training, integration, and executive review.",
+            "evidence": [
+              "FalconInspect_sample.txt | page 1 | chunk 1"
+            ]
+          },
+          {
+            "finding": "The system operates in shadow mode with no autonomous decisions; inspectors remain fully responsible for disposition, and a physical inspection is mandatory for all parts during the pilot.",
+            "evidence": [
+              "FalconInspect_sample.txt | page 1 | chunk 1"
+            ]
+          },
+          {
+            "finding": "The quality team requires traceability from every AI alert to the source image and final inspector decision, which is explicitly stated as a requirement in the proposal.",
+            "evidence": [
+              "FalconInspect_sample.txt | page 1 | chunk 0"
+            ]
+          }
+        ],
+        "risks": [
+          {
+            "risk": "Lack of defined cybersecurity controls including device identity, network segmentation, patching ownership, and incident response procedures poses a critical risk to production network integrity.",
+            "severity": "critical",
+            "mitigation": "Require vendor to provide a detailed cybersecurity plan covering device identity, network segmentation, patching ownership, vulnerability testing, software bill of materials, log retention, and incident response before approval.",
+            "evidence": [
+              "FalconInspect_sample.txt | page 1 | chunk 1"
+            ]
+          },
+          {
+            "risk": "No process is defined for monitoring performance drift or suspending the system when recall falls below threshold, increasing risk of degraded quality control.",
+            "severity": "high",
+            "mitigation": "Require a defined performance monitoring and suspension protocol with clear thresholds and escalation paths.",
+            "evidence": [
+              "FalconInspect_sample.txt | page 1 | chunk 1"
+            ]
+          },
+          {
+            "risk": "No named backup exists for the ML engineer, creating single-point failure risk during critical phases of development and integration.",
+            "severity": "medium",
+            "mitigation": "Require a named backup or cross-training plan for the ML engineer to ensure continuity of operations.",
+            "evidence": [
+              "FalconInspect_sample.txt | page 1 | chunk 1"
+            ]
+          }
+        ],
+        "assumptions": [
+          "The proposed 25% reduction in manual inspection time and 95% recall target are achievable without further validation or sensitivity analysis.",
+          "The vendor's remote administrator access request is acceptable under current network security policies and will not introduce unauthorized access risks.",
+          "Operator training and post-pilot support are implicitly covered by management estimates, though no formal plan is provided."
+        ],
+        "missing_information": [
+          "No details on how performance will be monitored or evaluated beyond the locked test set, including drift detection or real-time feedback loops.",
+          "No information on data privacy compliance, especially regarding processing location of cloud annotation provider or handling of employee faces and badges.",
+          "No defined process for model retraining, maintenance, or ownership transfer after the pilot concludes."
+        ],
+        "recommendation": "approve_with_conditions",
+        "confidence": 0
+      }
+    },
+    {
+      "agent": "Safety and Risk",
+      "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "retrieved_chunks": [
+        {
+          "chunk_id": 1,
+          "source": "FalconInspect_sample.txt",
+          "page": 1,
+          "text": "image metadata. The quality team requires traceability from every AI alert to the source image and final inspector decision. CYBERSECURITY Cameras connect to an edge server on the production network. The vendor requests remote administrator access for support. Encryption in transit is planned, but device identity, network segmentation, patching ownership, vulnerability testing, software bill of materials, log retention, and incident-response procedures are not defined. The AI service will not be connected to production machinery and cannot stop the line automatically. OPERATIONS AND DELIVERY The team includes one ML engineer, one integration engineer, a quality lead at 20% allocation, and two inspectors for weekly review. Weeks 1–2 cover data approval and camera installation; weeks 3–6 annotation and baseline training; weeks 7–9 integration; weeks 10–11 shadow-mode evaluation; week 12 executive review. No named backup exists for the ML engineer. Operator training, model rollback, ownership after the pilot, and post-pilot support are not defined. SAFETY AND RISK The system runs in shadow mode and cannot make autonomous quality decisions. Inspectors remain responsible for disposition. Known risks include poor lighting, camera movement, new product variants, class imbalance, and over-reliance on AI alerts. A physical inspection remains mandatory for all parts during the pilot. There is no documented process for monitoring performance drift or suspending the system if recall falls below the threshold. DECISION REQUEST Approve the AED 420,000 pilot and begin installation next month.",
+          "score": 0.8220583200454712
+        },
+        {
+          "chunk_id": 0,
+          "source": "FalconInspect_sample.txt",
+          "page": 1,
+          "text": "PROJECT: FalconInspect — AI Visual Inspection Pilot (fictional teaching case) EXECUTIVE SUMMARY The company proposes a 12-week pilot that uses fixed cameras and an AI model to flag scratches, coating defects, and missing fasteners on non-flight-critical manufactured parts. The system is decision support only: a qualified inspector accepts or rejects every alert. The pilot target is a 25% reduction in manual inspection time without reducing defect recall. SCOPE AND SUCCESS CRITERIA The pilot covers one production line and three defect categories. Historical images from the previous 18 months will be used for training. Success requires at least 95% recall on a locked test set, no more than 15% false positives, a complete audit trail, and no production interruption longer than two hours. The proposal does not specify performance separately for different materials, lighting conditions, or shifts. FINANCIAL CASE The requested pilot budget is AED 420,000: AED 120,000 for cameras and edge computers, AED 180,000 for engineering and integration, AED 60,000 for annotation, and AED 60,000 contingency. Management estimates AED 900,000 annual savings if expanded to six lines. This assumes a 30% reduction in inspection labor and 50% fewer re-inspections. No maintenance, model-monitoring, retraining, cybersecurity testing, or camera replacement costs are included. No sensitivity analysis is provided. DATA, PRIVACY, AND COMPLIANCE Images may incidentally include employee faces and badges. The proposal says images will be retained indefinitely for model improvement. The cloud annotation provider may process images outside the UAE, but the contract and processing locations are not attached. Operators have not yet been informed. Product serial numbers will appear in image metadata. The quality team requires traceability from every AI alert to the source image and final inspector decision. CYBERSECURITY Cameras connect to an edge server on the production network. The vendor requests remote administrator access for support. Encryption in transit is planned, but device identity, network segmentation, patching ownership, vulnerability testing, software bill of materials, log retention, and incident-response",
+          "score": 0.8115755915641785
+        }
+      ],
+      "report": {
+        "executive_summary": "The FalconInspect pilot proposes an AI visual inspection system with strong safety and oversight controls, but critical gaps exist in cybersecurity, operational continuity, and risk management processes.",
+        "findings": [
+          {
+            "finding": "Remote administrator access is requested by the vendor without defined network segmentation, device identity, or incident-response procedures.",
+            "evidence": [
+              "FalconInspect_sample.txt | page 1 | chunk 1"
+            ]
+          },
+          {
+            "finding": "No named backup exists for the ML engineer, and post-pilot support, operator training, or model rollback plans are undefined.",
+            "evidence": [
+              "FalconInspect_sample.txt | page 1 | chunk 1"
+            ]
+          },
+          {
+            "finding": "The system lacks a documented process for monitoring performance drift or suspending operations when recall falls below threshold.",
+            "evidence": [
+              "FalconInspect_sample.txt | page 1 | chunk 1"
+            ]
+          }
+        ],
+        "risks": [
+          {
+            "risk": "Cybersecurity vulnerabilities due to unsecured remote access and lack of network segmentation or device identity management.",
+            "severity": "high",
+            "mitigation": "Define network segmentation, assign patching ownership, establish device identity and log retention policies, and require a formal incident-response plan.",
+            "evidence": [
+              "FalconInspect_sample.txt | page 1 | chunk 1"
+            ]
+          },
+          {
+            "risk": "Operational disruption due to undefined model rollback, operator training, or post-pilot support plans.",
+            "severity": "medium",
+            "mitigation": "Establish clear roles, define training protocols, and outline model rollback and transition procedures post-pilot.",
+            "evidence": [
+              "FalconInspect_sample.txt | page 1 | chunk 1"
+            ]
+          },
+          {
+            "risk": "Performance degradation due to unmonitored model drift or failure to suspend system under low recall conditions.",
+            "severity": "medium",
+            "mitigation": "Implement a performance drift monitoring mechanism and define thresholds for system suspension or intervention.",
+            "evidence": [
+              "FalconInspect_sample.txt | page 1 | chunk 1"
+            ]
+          }
+        ],
+        "assumptions": [
+          "The AI system will not be connected to production machinery or trigger automatic line stops.",
+          "The quality team’s traceability requirement is fully met by the current design and data flow.",
+          "Vendor-provided remote access will be granted without additional security or compliance validation."
+        ],
+        "missing_information": [
+          "Details on software bill of materials, encryption implementation, or location of cloud annotation provider processing.",
+          "Performance metrics broken down by material type, lighting, or shift conditions.",
+          "Formal definition of incident-response procedures or log retention policy."
+        ],
+        "recommendation": "revise_and_resubmit",
+        "confidence": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DIR'A — Project Feasibility Console (Prototype)</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="dossier.css">
+</head>
+<body>
+<div class="app">
+
+<aside class="rail">
+  <div class="brand">
+    <h1>DIR<span>'A</span></h1>
+    <p>Feasibility Console</p>
+  </div>
+  <div class="rail-label">Assessment workflow</div>
+  <nav id="nav"></nav>
+  <div class="rail-foot">
+    Prototype build 0.9<br>
+    EDGE Ruwad Summer Camp<br>
+    Demo record: PRJ-2026-0147
+  </div>
+</aside>
+
+<main>
+  <div class="topbar">
+    <div class="pid">Active record <b>PRJ-2026-0147</b> · Robotic Welding &amp; Inspection Cell · Plant 2, Bay C</div>
+    <div class="stamp">Human decision required</div>
+  </div>
+  <div class="banner">
+    <span class="dot"></span>
+    All figures on this build are illustrative prototype data unless a Live AI Review has been run. No supplier quotation, engineering survey, or regulatory approval has been verified.
+  </div>
+  <div class="warn-banner">
+    <span>⚠</span>
+    <span><b>Do not submit real confidential company information.</b> When you run a Live AI Review, the project text you enter on Screen 2 is sent from this server to six open-weight models hosted via Hugging Face Inference Providers for analysis. Use the illustrative demo project, or your own non-sensitive test data, only.</span>
+  </div>
+
+  <!-- ============ 1 DASHBOARD ============ -->
+  <section class="screen on" id="s1">
+    <p class="eyebrow">Screen 01 — Portfolio</p>
+    <h2 class="h-screen">Dashboard</h2>
+    <p class="lede">Projects submitted for preliminary multidisciplinary review. DIR'A produces an assessment; approval stays with an authorised executive.</p>
+
+    <div class="grid g4">
+      <div class="card kpi"><div class="k-label">Submitted this quarter</div><div class="k-val">7</div><div class="k-note">2 awaiting decision</div></div>
+      <div class="card kpi"><div class="k-label">In agent review</div><div class="k-val">1</div><div class="k-note">6 departmental agents</div></div>
+      <div class="card kpi"><div class="k-label">Conflicts raised</div><div class="k-val" style="color:var(--critical)">3</div><div class="k-note">Cost · Downtime · Schedule</div></div>
+      <div class="card kpi"><div class="k-label">Blocking conditions</div><div class="k-val" style="color:var(--signal)">2</div><div class="k-note">Security · Safety</div></div>
+    </div>
+
+    <h3 class="sec">Submitted projects</h3>
+    <div class="card" style="padding:0">
+      <table>
+        <thead><tr><th>Project ID</th><th>Title</th><th>Owner</th><th>Stated budget</th><th>Stage</th><th>Recommendation</th></tr></thead>
+        <tbody>
+          <tr class="pick" onclick="go(2)">
+            <td class="mono" style="color:var(--signal)">PRJ-2026-0147</td>
+            <td><b>Robotic Welding &amp; Inspection Cell</b><br><span class="mono" style="color:var(--dim)">Open this record →</span></td>
+            <td>F. Al Mansoori</td>
+            <td class="mono">AED 2,400,000</td>
+            <td><span class="tag t-warn">Orchestrator complete</span></td>
+            <td><span class="tag t-warn">Feasible with conditions</span></td>
+          </tr>
+          <tr><td class="mono" style="color:var(--dim)">PRJ-2026-0146</td><td style="color:var(--dim)">Warehouse AGV Pilot — Zone D</td><td style="color:var(--dim)">M. Haddad</td><td class="mono" style="color:var(--dim)">AED 890,000</td><td><span class="tag t-mute">Awaiting validation</span></td><td><span class="tag t-mute">—</span></td></tr>
+          <tr><td class="mono" style="color:var(--dim)">PRJ-2026-0143</td><td style="color:var(--dim)">Compressed Air System Upgrade</td><td style="color:var(--dim)">S. Rahman</td><td class="mono" style="color:var(--dim)">AED 410,000</td><td><span class="tag t-mute">Decision recorded</span></td><td><span class="tag t-ok">Feasible</span></td></tr>
+          <tr><td class="mono" style="color:var(--dim)">PRJ-2026-0139</td><td style="color:var(--dim)">Vendor Cloud MES Integration</td><td style="color:var(--dim)">A. Suwaidi</td><td class="mono" style="color:var(--dim)">AED 1,750,000</td><td><span class="tag t-mute">Decision recorded</span></td><td><span class="tag t-crit">Redesign required</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">Only <b>PRJ-2026-0147</b> is populated in this prototype. The remaining rows show how a portfolio view would look and are not clickable.</div>
+    <div class="flow"><button class="btn" onclick="go(2)">Open PRJ-2026-0147 →</button></div>
+  </section>
+
+  <!-- ============ 2 SUBMIT + VALIDATION ============ -->
+  <section class="screen" id="s2">
+    <p class="eyebrow">Screen 02 — Intake &amp; Validation</p>
+    <h2 class="h-screen">Submit project idea</h2>
+    <p class="lede">One structured submission feeds all six departmental agents. Fields below are pre-filled with the demonstration record — edit them freely. Validation below updates automatically as you type; it is computed deterministically from the form, with no AI call involved, and assumptions are never carried forward as facts.</p>
+
+    <div class="grid g2">
+      <div class="card">
+        <h5 style="font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 12px">Identification</h5>
+        <div class="field"><label>Project title</label><input id="f-title" value="Robotic Welding &amp; Inspection Cell with IIoT Condition Monitoring"></div>
+        <div class="field"><label>Owner / department</label><input id="f-owner" value="Fatima Al Mansoori — Manufacturing Engineering"></div>
+        <div class="grid g2" style="gap:12px">
+          <div class="field"><label>Site</label><input id="f-site" value="Plant 2, Bay C — Al Ain"></div>
+          <div class="field"><label>Submitted</label><input id="f-submittedDate" value="12 Feb 2026"></div>
+        </div>
+        <div class="field"><label>Project type</label><input id="f-projectType" value="Manufacturing automation + connected equipment"></div>
+      </div>
+      <div class="card">
+        <h5 style="font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 12px">Constraints</h5>
+        <div class="grid g2" style="gap:12px">
+          <div class="field"><label>Available budget</label><input id="f-budget" value="AED 2,400,000"></div>
+          <div class="field"><label>Required go-live</label><input id="f-requiredGoLive" value="15 Jul 2026"></div>
+        </div>
+        <div class="field"><label>Available space</label><input id="f-availableSpace" value="9 m × 6 m, Bay C south end"></div>
+        <div class="field"><label>Shutdown window</label><input id="f-shutdownWindow" value="5 consecutive days, scheduled maintenance break"></div>
+        <div class="field"><label>Existing systems</label><input id="f-existingSystems" value="Flat plant network (single VLAN), MES v4.2, no OT firewall"></div>
+      </div>
+    </div>
+
+    <h3 class="sec">The idea</h3>
+    <div class="card">
+      <div class="field"><label>Current situation</label><textarea id="f-currentSituation">Manual MIG welding station with two certified welders per shift, two shifts. Cycle time 18 minutes per assembly. Weld rework rate 11%. Quality inspection is visual and performed after the batch is complete, so defects are found late.</textarea></div>
+      <div class="grid g2" style="gap:14px">
+        <div class="field"><label>Proposed solution</label><textarea id="f-proposedSolution">Install a six-axis robotic welding cell with integrated vision inspection. Add vendor IIoT condition monitoring on the robot and positioner, reporting to the vendor cloud for predictive maintenance.</textarea></div>
+        <div class="field"><label>Expected benefits</label><textarea id="f-expectedBenefits">Cycle time to ~11 minutes. Rework rate below 4%. Consistent weld quality with per-part inspection records. Welders redeployed to fixture setup and complex assemblies.</textarea></div>
+      </div>
+    </div>
+
+    <h3 class="sec">Supporting documents</h3>
+    <div class="confidential-note">⚠ Do not upload real confidential company documents to this prototype. Use the illustrative demo files or your own non-sensitive test data — uploaded files are stored temporarily on this server and their extracted text is sent to the AI provider during Live AI Review.</div>
+    <div class="card">
+      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Add supporting documents">
+        <input type="file" id="docFileInput" multiple accept=".pdf,.docx,.xlsx,.csv,.txt,.png,.jpg,.jpeg,.dwg" hidden>
+        <div class="dz-icon">⇪</div>
+        <div class="dz-text"><b>Click to browse</b> or drag files here</div>
+        <div class="dz-sub">PDF · DOCX · XLSX · CSV · TXT · PNG · JPG · JPEG · DWG — up to 10 files, 10 MB each. DWG files are recorded but not parsed.</div>
+      </div>
+      <div class="doc-file-list" id="docFileList"></div>
+      <div class="note" id="docUploadNote">No files added yet. Each file's name, type, size, upload status and extraction outcome will be listed here.</div>
+    </div>
+
+    <h3 class="sec">Additional detail for validation <span style="color:var(--dim);font-weight:400;text-transform:none;letter-spacing:0">(optional — one item per line)</span></h3>
+    <div class="grid g2">
+      <div class="card">
+        <div class="field"><label>Known assumptions — not yet confirmed</label><textarea id="f-assumptions">400 V / 125 A supply is available at Bay C
+Existing fume extraction can serve a robotic duty cycle
+Scrap reduction of 40% is achievable
+Two welders can be retrained rather than replaced
+Floor slab supports the cell without reinforcement</textarea></div>
+        <div class="field"><label>Preliminary estimates already known</label><textarea id="f-estimates">Robot cell equipment price AED 1,620,000 — VQ-8841
+Vendor lead time 16 weeks from order — VQ-8841</textarea></div>
+      </div>
+      <div class="card">
+        <div class="field"><label>Known missing information / gaps</label><textarea id="f-missingInfo">Electrical single-line diagram for Bay C — blocks Engineering sign-off
+Vendor security documentation and patch policy — blocks Cybersecurity sign-off
+ISO 10218 machinery risk assessment
+Fume extraction capacity measurement
+Training budget line and provider
+OT network segmentation policy</textarea></div>
+        <div class="field"><label>Open clarification questions for the submitter</label><textarea id="f-questions">Can the 5-day shutdown be split into two windows?
+Does the vendor require permanent remote access, or on-demand only?
+Is the AED 2.4M budget a ceiling or an estimate?
+Who owns the data produced by the condition-monitoring system?
+Is a robot programmer available internally or hired?</textarea></div>
+      </div>
+    </div>
+
+    <h3 class="sec">Information validation</h3>
+    <div class="grid g4">
+      <div class="card kpi"><div class="k-label">Completeness</div><div class="k-val"><span id="kpiCompleteness">—</span><span style="font-size:20px">%</span></div><div class="meter" style="margin-top:8px"><i id="kpiCompletenessBar" style="width:0%"></i></div></div>
+      <div class="card kpi"><div class="k-label">Confirmed facts</div><div class="k-val" style="color:var(--ok)" id="kpiFacts">—</div><div class="k-note">From submission and documents</div></div>
+      <div class="card kpi"><div class="k-label">Assumptions</div><div class="k-val" style="color:var(--signal)" id="kpiAssumptions">—</div><div class="k-note">Require confirmation</div></div>
+      <div class="card kpi"><div class="k-label">Missing items</div><div class="k-val" style="color:var(--critical)" id="kpiMissing">—</div><div class="k-note" id="kpiMissingNote">&nbsp;</div></div>
+    </div>
+
+    <h3 class="sec">Classified inputs</h3>
+    <div class="grid g2">
+      <div>
+        <div class="bucket fact">
+          <h4>Confirmed facts</h4>
+          <ul id="listFacts"></ul>
+        </div>
+        <div class="bucket assume">
+          <h4>Assumptions — not confirmed</h4>
+          <ul id="listAssumptions"></ul>
+        </div>
+      </div>
+      <div>
+        <div class="bucket gap">
+          <h4>Missing information</h4>
+          <ul id="listMissing"></ul>
+        </div>
+        <div class="bucket ask">
+          <h4>Clarification questions to the submitter</h4>
+          <ul id="listQuestions"></ul>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sec">Preliminary estimates supplied</h3>
+    <div class="bucket assume"><ul id="listEstimates"></ul></div>
+
+    <h3 class="sec">Supporting documents</h3>
+    <div class="chips" id="chipsSupplied"></div>
+    <div class="chips" id="chipsMissing" style="margin-top:8px"></div>
+
+    <h3 class="sec">Extracted document summaries <span style="color:var(--dim);font-weight:400;text-transform:none;letter-spacing:0">(what each agent prompt will actually receive)</span></h3>
+    <div id="docSummaries"><div class="note">No supporting documents were uploaded above.</div></div>
+
+    <div class="note" id="validationVerdict">Validation verdict pending.</div>
+    <div class="flow">
+      <button class="btn" onclick="go(3)">Dispatch to departmental agents →</button>
+      <button class="btn ghost" onclick="go(1)">← Dashboard</button>
+    </div>
+  </section>
+
+  <!-- ============ 3 AGENT RUN ============ -->
+  <section class="screen" id="s3">
+    <p class="eyebrow">Screen 03 — Review in progress</p>
+    <h2 class="h-screen">Specialised agent review</h2>
+    <p class="lede">Each agent receives the same project brief plus the validation summary, and analyses it independently from its own departmental perspective. No agent sees another agent's output.</p>
+
+    <div id="badge3"></div>
+    <div id="configBanner3"></div>
+
+    <div class="run-choice">
+      <button class="btn live-btn" id="runLiveBtn" onclick="startLiveRun()">▶ Run Live AI Review</button>
+      <button class="btn ghost" id="runDemoBtn" onclick="loadDemoRun()">▶ Load Illustrative Demo Review</button>
+      <button class="btn ghost" id="resetRunBtn" onclick="resetRun()">Reset</button>
+    </div>
+
+    <div class="agent-run" id="agentRun"></div>
+
+    <div class="note" id="agentRunNote">Choose Live AI Review to call six open-weight models via Hugging Face through the backend, or load the illustrative demo to see a real recorded transcript without any live API call.</div>
+    <div class="flow">
+      <button class="btn" id="toAnalyses" onclick="go(4)" disabled>Open orchestrator analysis →</button>
+      <button class="btn ghost" onclick="go(2)">← Submission &amp; validation</button>
+    </div>
+  </section>
+
+  <!-- ============ 4 ORCHESTRATOR ============ -->
+  <section class="screen" id="s4">
+    <p class="eyebrow">Screen 04 — Consolidation</p>
+    <h2 class="h-screen">Orchestrator analysis</h2>
+    <p class="lede">The Orchestrator is not a seventh department. It compares the six analyses, shows where they agree and clash, surfaces the decision conditions, and ranks the top risks. It adds no new facts.</p>
+    <div id="badge4"></div>
+    <div id="orchestratorContent"></div>
+    <div class="flow">
+      <button class="btn" onclick="go(5)">Open departmental analyses →</button>
+      <button class="btn ghost" onclick="go(3)">← Agent review</button>
+    </div>
+  </section>
+
+  <!-- ============ 5 DEPARTMENTAL ANALYSES ============ -->
+  <section class="screen" id="s5">
+    <p class="eyebrow">Screen 05 — Departmental output</p>
+    <h2 class="h-screen">Departmental analyses</h2>
+    <p class="lede">Six structured analyses, each with its own recommendation and confidence level. They do not agree — and that is the point.</p>
+    <div id="badge5"></div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div id="panes"></div>
+    <div class="flow">
+      <button class="btn" onclick="go(6)">Generate executive report →</button>
+      <button class="btn ghost" onclick="go(4)">← Orchestrator</button>
+    </div>
+  </section>
+
+  <!-- ============ 6 REPORT + DECISION ============ -->
+  <section class="screen" id="s6">
+    <p class="eyebrow">Screen 06 — Deliverable &amp; Decision</p>
+    <h2 class="h-screen">Executive report &amp; decision</h2>
+    <p class="lede">One page for the person who signs. Everything below traces back to a submitted fact, a stated assumption, or a named agent — and DIR'A stops here: nothing is approved, funded, or scheduled until a named human selects an option and signs their reasoning.</p>
+    <div id="badge6"></div>
+    <div id="reportContent"></div>
+
+    <div class="tagline">"DIR'A recommends. The executive decides."</div>
+
+    <div class="card" style="margin-bottom:22px">
+      <dl class="spec">
+        <dt>Decision authority</dt><dd>Capital projects up to AED 5,000,000</dd>
+        <dt>Record</dt><dd class="mono">PRJ-2026-0147</dd>
+      </dl>
+    </div>
+
+    <h3 class="sec">Select an outcome</h3>
+    <div id="opts"></div>
+
+    <div class="decision-required">
+      <label>Executive name — required</label>
+      <input id="execName" placeholder="e.g. Eng. Khalid Al Hosani — VP Operations">
+    </div>
+    <div class="field" style="margin-top:4px">
+      <label>Decision justification — required</label>
+      <textarea id="just"></textarea>
+    </div>
+    <button class="btn" onclick="recordDecision()">Sign and record decision</button>
+    <div id="signed"></div>
+
+    <div class="note">The five options are always available, whatever DIR'A recommended. The system records what was chosen, not what it wanted.</div>
+    <div class="flow">
+      <button class="btn ghost" onclick="window.print()">Print / save as PDF</button>
+      <button class="btn ghost" onclick="go(7)">View audit trail →</button>
+      <button class="btn ghost" onclick="go(5)">← Departmental analyses</button>
+    </div>
+  </section>
+
+  <!-- ============ 7 AUDIT ============ -->
+  <section class="screen" id="s7">
+    <p class="eyebrow">Screen 07 — Accountability</p>
+    <h2 class="h-screen">Audit trail</h2>
+    <p class="lede">Every submission, agent run, conflict and human action is timestamped, attributable, and persisted to this browser's local storage. This is what makes the recommendation defensible later.</p>
+    <div class="trail" id="trail"></div>
+    <div class="note">Audit entries are appended, never edited. Clearing this browser's site data will clear the trail — this is a prototype, not a system of record.</div>
+    <div class="flow">
+      <button class="btn ghost" onclick="clearAuditTrail()">Clear audit trail</button>
+      <button class="btn" onclick="go(1)">← Back to dashboard</button>
+    </div>
+  </section>
+</main>
+</div>
+<script src="app.js" defer></script>
+</body>
+</html>

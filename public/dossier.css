@@ -1,0 +1,37 @@
+/* ================================================================
+   Decision Dossier Viewer — additions on top of styles.css
+   ================================================================ */
+
+.dossier-shell{max-width:1280px;margin:0 auto;position:relative;z-index:1}
+
+.dossier-header{
+  display:flex;justify-content:space-between;align-items:center;gap:20px;
+  padding:18px 34px;border-bottom:1px solid var(--rule);
+}
+
+.chip.model{border-color:var(--rule);color:var(--muted);background:var(--panel-2)}
+.chip.cite{
+  border-color:var(--info-line);color:var(--info);background:var(--info-bg);
+  cursor:help;font-size:10px;padding:4px 8px;
+}
+
+.conflict-card .ch{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:10px}
+.conflict-card ul{margin:0;padding-left:18px;font-size:13.5px}
+.conflict-card li{margin-bottom:4px}
+
+details{margin-top:10px}
+summary{
+  cursor:pointer;font-family:var(--mono);font-size:10px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--signal);padding:4px 0;
+}
+summary:hover{color:var(--signal-2)}
+
+.snippet{
+  font-size:12px;color:var(--muted);white-space:pre-wrap;background:var(--panel-2);
+  border:1px solid var(--rule);border-radius:4px;padding:10px 12px;margin-top:8px;
+  max-height:260px;overflow:auto;line-height:1.5;
+}
+
+@media (max-width:960px){
+  .dossier-header{padding:14px 18px}
+}

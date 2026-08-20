@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DIR'A — Decision Dossier Viewer</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="dossier.css">
+</head>
+<body>
+<div class="dossier-shell">
+
+  <header class="dossier-header">
+    <div class="brand">
+      <h1>DIR<span>'A</span></h1>
+      <p>Decision Dossier Viewer</p>
+    </div>
+    <a class="btn ghost" href="index.html">← Back to console</a>
+  </header>
+
+  <main class="screen on" style="margin:0 auto">
+    <p class="eyebrow">Notebook output viewer</p>
+    <h2 class="h-screen">DIR'A: Seven Open Models — Decision Dossier</h2>
+    <p class="lede">Renders the exact JSON produced by <span class="mono">Aegis_AI_Seven_Open_Models_Colab.ipynb</span> — six departmental specialists, each a different open-source model, retrieving their own evidence and consolidated by a seventh orchestrator model. Nothing here is re-scored or re-interpreted; every figure below is read directly from the loaded file.</p>
+
+    <div class="confidential-note">⚠ This viewer runs entirely in your browser. The loaded JSON file is parsed locally and is never uploaded anywhere.</div>
+
+    <div class="card">
+      <div class="dropzone" id="dzDossier" tabindex="0" role="button" aria-label="Load a dossier JSON file">
+        <input type="file" id="dossierFileInput" accept=".json,application/json" hidden>
+        <div class="dz-icon">⇪</div>
+        <div class="dz-text"><b>Click to browse</b> or drag <span class="mono">aegis_complete_result.json</span> here</div>
+        <div class="dz-sub">Produced by Section 7 of the notebook ("Create and download the decision dossier")</div>
+      </div>
+      <div class="flow" style="margin-top:14px;padding-top:0;border-top:0;align-items:center">
+        <button class="btn ghost" id="loadSampleBtn">▶ Load sample FalconInspect run</button>
+        <span class="note" id="loadStatus" style="margin:0">No file loaded yet.</span>
+      </div>
+    </div>
+
+    <div id="dossierContent"><div class="note">Load a dossier JSON file above to render the decision dossier.</div></div>
+  </main>
+</div>
+<script src="dossier.js" defer></script>
+</body>
+</html>
