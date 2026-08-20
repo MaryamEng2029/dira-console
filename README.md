@@ -248,6 +248,33 @@ npm.cmd run dev
 Then open **http://localhost:3000** in a browser. The console prints whether a Hugging Face
 token was detected at startup.
 
+## Deploying to a permanent public URL (Render)
+
+This app is a stateful, long-lived Node/Express process (in-memory job tracking, requests that
+can take a minute or more) — a poor fit for serverless platforms like Vercel or Netlify, whose
+functions are stateless and time out in seconds. [Render](https://render.com) runs it as an
+ordinary persistent Node web service instead, with no code changes needed.
+
+`render.yaml` in the repo root is a Render **Blueprint** — Render auto-detects it and fills in
+the build command (`npm install`), start command (`node server.js`), and health check path
+(`/api/health`). You still need to:
+
+1. Push this repo to GitHub (Render deploys from a Git repo).
+2. On [render.com](https://render.com), **New +** → **Blueprint** → connect the repo → Render
+   reads `render.yaml` automatically.
+3. When prompted, set the `HF_TOKEN` environment variable to your Hugging Face token (it's
+   deliberately left out of `render.yaml` — `sync: false` means Render asks for it rather than
+   expecting it committed to the repo).
+4. Deploy. Render assigns a stable `https://<service-name>.onrender.com` URL that stays up
+   independent of your own machine, and redeploys automatically on every push to the connected
+   branch.
+
+**Free-plan behavior to expect:** the free web service spins down after 15 minutes with no
+traffic, and the next visit takes ~30–50 seconds to wake back up (this is normal, not a
+failure). `uploads/` is ephemeral on Render's free tier — consistent with this app's existing
+design, where uploaded files are already meant to be temporary (auto-deleted after 30 minutes
+or on removal; see **Supporting document upload** above).
+
 ## Using demo mode
 
 No token required.

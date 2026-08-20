@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: dira-console
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: HF_TOKEN
+        sync: false
+      - key: REQUEST_TIMEOUT_MS
+        value: "90000"
+      - key: MAX_AGENT_RETRIES
+        value: "2"
